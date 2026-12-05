@@ -1,0 +1,11 @@
+package com.reza.irspace.ui.theme
+import androidx.compose.ui.graphics.Color
+val SpaceBg=Color(0xFF101012)
+val SpaceSurface=Color(0xFF1B1B1E)
+val SpaceSurface2=Color(0xFF252529)
+val SpaceBlue=Color(0xFF668BFF)
+val SpaceCyan=Color(0xFF83A5FF)
+val SpaceText=Color(0xFFF5F5F7)
+val SpaceMuted=Color(0xFF9A9AA3)
+val SpaceDanger=Color(0xFFFF737D)
+val SpaceOutline=Color(0xFF36363C)

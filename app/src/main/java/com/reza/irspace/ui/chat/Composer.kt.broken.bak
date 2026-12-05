@@ -1,0 +1,20 @@
+package com.reza.irspace.ui.chat
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+@Composable fun Composer(enabled:Boolean=true,hint:String="پیام خود را بنویسید…",onSend:(String)->Unit){
+ var text by remember{mutableStateOf("")};val canSend=enabled&&text.isNotBlank()
+ fun submit(){val v=text.trim();if(v.isNotEmpty()&&enabled){onSend(v);text=""}}
+ Surface(color=MaterialTheme.colorScheme.background,tonalElevation=2.dp){Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal=14.dp,vertical=9.dp)){Surface(color=MaterialTheme.colorScheme.surface,shape=RoundedCornerShape(27.dp),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outline.copy(alpha=.72f))){Row(Modifier.fillMaxWidth().defaultMinSize(minHeight=66.dp).padding(start=18.dp,end=9.dp,top=12.dp,bottom=9.dp),verticalAlignment=Alignment.Bottom){Box(Modifier.weight(1f).padding(bottom=10.dp)){if(text.isEmpty())Text(hint,color=MaterialTheme.colorScheme.onSurfaceVariant);BasicTextField(text,{if(it.length<=6000)text=it},Modifier.fillMaxWidth(),enabled=enabled,textStyle=TextStyle(color=MaterialTheme.colorScheme.onSurface,fontSize=15.sp,lineHeight=24.sp),cursorBrush=SolidColor(MaterialTheme.colorScheme.primary),maxLines=7,keyboardOptions=KeyboardOptions(imeAction=ImeAction.Send),keyboardActions=KeyboardActions(onSend={submit()}))};Spacer(Modifier.width(8.dp));IconButton(onClick={submit()},enabled=canSend,modifier=Modifier.size(44.dp)){Surface(color=if(canSend)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,shape=RoundedCornerShape(16.dp),modifier=Modifier.fillMaxSize()){Box(contentAlignment=Alignment.Center){Icon(Icons.Outlined.ArrowUpward,"ارسال پیام",tint=if(canSend)MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)}}}}};Text("IR SPACE ممکن است اشتباه کند؛ پاسخ‌ها را بررسی کنید.",Modifier.align(Alignment.CenterHorizontally).padding(top=7.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}}

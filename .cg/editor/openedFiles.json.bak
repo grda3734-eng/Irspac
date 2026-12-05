@@ -1,0 +1,21 @@
+{
+  "allFiles": [
+    {
+      "file": "/storage/emulated/0/CodeOnTheGoProjects/IRspace/settings.gradle.kts",
+      "selection": {
+        "end": {
+          "column": 27,
+          "index": 290,
+          "line": 13
+        },
+        "start": {
+          "column": 27,
+          "index": 290,
+          "line": 13
+        }
+      }
+    }
+  ],
+  "projectPath": "/storage/emulated/0/CodeOnTheGoProjects/IRspace",
+  "selectedFile": "/storage/emulated/0/CodeOnTheGoProjects/IRspace/settings.gradle.kts"
+}
